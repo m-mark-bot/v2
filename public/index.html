@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0618">
+<title>VOX</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="space">
+
+<div class="bg-space">
+  <div id="stars"></div>
+  <div class="nebula n1"></div>
+  <div class="nebula n2"></div>
+  <div class="nebula n3"></div>
+</div>
+
+<!-- ================= АВТОРИЗАЦИЯ ================= -->
+<section id="auth" class="screen">
+  <div class="glass auth-card">
+    <div class="auth-logo"><div class="logo-v">V</div></div>
+    <h1 class="auth-title">VOX</h1>
+    <p class="auth-sub">Лавандовый космос связи</p>
+
+    <div class="auth-step" id="step-phone">
+      <label class="field-label" for="phone-input">Номер телефона</label>
+      <input id="phone-input" type="tel" placeholder="+7 900 000-00-00" autocomplete="tel">
+      <button class="btn primary" id="btn-code">Получить код</button>
+    </div>
+
+    <div class="auth-step hidden" id="step-code">
+      <label class="field-label" for="code-input">Код из СМС</label>
+      <input id="code-input" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="one-time-code">
+      <div class="code-hint hidden" id="code-hint"></div>
+      <button class="btn primary" id="btn-verify">Продолжить</button>
+      <button class="btn ghost" id="btn-back-phone">Другой номер</button>
+    </div>
+
+    <div class="auth-step hidden" id="step-name">
+      <label class="field-label" for="name-input">Как вас зовут?</label>
+      <input id="name-input" maxlength="40" placeholder="Ваше имя" autocomplete="name">
+      <button class="btn primary" id="btn-finish">Создать профиль</button>
+      <button class="btn ghost" id="btn-back-code">Назад</button>
+    </div>
+
+    <p class="auth-err hidden" id="auth-err"></p>
+  </div>
+</section>
+
+<!-- ================= ГЛАВНЫЙ ЭКРАН ================= -->
+<section id="main" class="screen hidden">
+  <header class="topbar glass">
+    <div class="brand">VOX</div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btn-settings" title="Настройки">
+        <span class="ava mini" id="me-ava">V</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="stories-row glass" id="stories-row"></div>
+
+  <nav class="tabs glass">
+    <button class="tab active" data-tab="chats">Чаты</button>
+    <button class="tab" data-tab="contacts">Контакты</button>
+  </nav>
+
+  <div id="tab-chats" class="list"></div>
+  <div id="tab-contacts" class="list hidden">
+    <button class="add-contact glass" id="btn-add-contact">
+      <span class="plus">+</span> Добавить контакт
+    </button>
+    <div id="contacts-list"></div>
+  </div>
+</section>
+
+<!-- ================= ЧАТ ================= -->
+<section id="chat-screen" class="screen hidden">
+  <header class="chatbar glass">
+    <button class="icon-btn" id="btn-back" title="Назад">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="chat-peer" id="chat-peer-box">
+      <span class="ava" id="chat-ava">?</span>
+      <div class="chat-peer-text">
+        <div class="chat-name" id="chat-name"></div>
+        <div class="chat-status" id="chat-status"></div>
+      </div>
+    </div>
+    <button class="icon-btn" id="btn-call-audio" title="Аудиозвонок">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" fill="currentColor"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-call-video" title="Видеозвонок">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 6h11a2 2 0 0 1 2 2v1.2l3.3-2.4c.5-.4 1.2 0 1.2.6v11.2c0 .6-.7 1-1.2.6L17 16.8V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="currentColor"/></svg>
+    </button>
+  </header>
+  <div class="messages" id="messages"></div>
+  <footer class="composer glass">
+    <input id="msg-input" placeholder="Сообщение" autocomplete="off">
+    <button class="icon-btn send" id="btn-send" title="Отправить">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path d="M3.4 20.4l17.4-8.4L3.4 3.6 3.4 10l12 2-12 2z" fill="currentColor"/></svg>
+    </button>
+  </footer>
+</section>
+
+<!-- ================= НАСТРОЙКИ ================= -->
+<div class="modal-wrap hidden" id="modal-settings">
+  <div class="modal glass">
+    <header class="modal-head">
+      <div class="modal-title">Настройки</div>
+      <div class="modal-actions">
+        <button class="icon-btn" id="btn-edit-profile" title="Изменить профиль">
+          <svg viewBox="0 0 24 24" width="21" height="21"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" fill="currentColor"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-show-qr" title="QR-код">
+          <svg viewBox="0 0 24 24" width="21" height="21"><path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm10-2h2v2h-2v-2zm4 0h2v2h-2v-2zm-4 4h2v2h-2v-2zm2 2h2v2h-2v-2zm2-2h2v2h-2v-2z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="me-card">
+      <span class="ava big" id="me-ava-big">V</span>
+      <div>
+        <div class="me-name" id="me-name"></div>
+        <div class="me-phone" id="me-phone"></div>
+      </div>
+    </div>
+
+    <div class="section-label">Темы</div>
+    <div class="themes" id="themes"></div>
+
+    <button class="btn danger" id="btn-logout">Выйти</button>
+    <button class="btn ghost" id="btn-close-settings">Закрыть</button>
+  </div>
+</div>
+
+<!-- QR -->
+<div class="modal-wrap hidden" id="modal-qr">
+  <div class="modal glass narrow center">
+    <div class="modal-title">Мой QR-код</div>
+    <div class="qr-wrap"><img id="qr-img" alt="QR-код" width="200" height="200"></div>
+    <div class="qr-phone" id="qr-phone"></div>
+    <p class="hint">Покажите этот код — по нему вас добавят в контакты VOX</p>
+    <button class="btn ghost" id="btn-close-qr">Закрыть</button>
+  </div>
+</div>
+
+<!-- ПРОФИЛЬ -->
+<div class="modal-wrap hidden" id="modal-profile">
+  <div class="modal glass">
+    <div class="modal-title">Мой профиль</div>
+    <label class="field-label" for="pf-name">Имя</label>
+    <input id="pf-name" maxlength="40">
+    <label class="field-label" for="pf-about">О себе</label>
+    <input id="pf-about" maxlength="140" placeholder="Пара слов о вас">
+    <button class="btn primary" id="btn-save-profile">Сохранить</button>
+    <button class="btn ghost" id="btn-close-profile">Отмена</button>
+  </div>
+</div>
+
+<!-- НОВЫЙ КОНТАКТ -->
+<div class="modal-wrap hidden" id="modal-contact">
+  <div class="modal glass">
+    <div class="modal-title">Добавить контакт</div>
+    <label class="field-label" for="ct-phone">Телефон</label>
+    <input id="ct-phone" type="tel" placeholder="+7 900 000-00-00">
+    <label class="field-label" for="ct-name">Имя</label>
+    <input id="ct-name" maxlength="40" placeholder="Как записать">
+    <p class="hint" id="ct-hint"></p>
+    <button class="btn primary" id="btn-save-contact">Добавить</button>
+    <button class="btn ghost" id="btn-close-contact">Отмена</button>
+  </div>
+</div>
+
+<!-- НОВАЯ ИСТОРИЯ -->
+<div class="modal-wrap hidden" id="modal-story">
+  <div class="modal glass">
+    <div class="modal-title">Новая история</div>
+    <textarea id="story-text" maxlength="300" placeholder="Расскажите что-нибудь…" rows="3"></textarea>
+    <div class="story-bgs" id="story-bgs">
+      <button class="bg-chip bg-1 active" data-bg="bg-1"></button>
+      <button class="bg-chip bg-2" data-bg="bg-2"></button>
+      <button class="bg-chip bg-3" data-bg="bg-3"></button>
+      <button class="bg-chip bg-4" data-bg="bg-4"></button>
+      <button class="bg-chip photo" id="bg-photo" title="Фото"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 3l-1.5 2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.5L15 3H9zm3 5.5A4.5 4.5 0 1 1 7.5 13 4.5 4.5 0 0 1 12 8.5zm0 2A2.5 2.5 0 1 0 14.5 13 2.5 2.5 0 0 0 12 10.5z" fill="currentColor"/></svg></button>
+    </div>
+    <input type="file" id="story-file" accept="image/*" class="hidden">
+    <button class="btn primary" id="btn-post-story">Опубликовать</button>
+    <button class="btn ghost" id="btn-close-story">Отмена</button>
+  </div>
+</div>
+
+<!-- ПРОСМОТР ИСТОРИЙ -->
+<section id="story-viewer" class="screen hidden">
+  <div class="story-progress" id="story-progress"></div>
+  <header class="story-head">
+    <span class="ava" id="story-ava">V</span>
+    <div>
+      <div class="story-name" id="story-name"></div>
+      <div class="story-time" id="story-time"></div>
+    </div>
+    <button class="icon-btn" id="btn-close-story-viewer">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+  <div class="story-body" id="story-body">
+    <button class="story-zone left" id="story-prev" aria-label="Назад"></button>
+    <button class="story-zone right" id="story-next" aria-label="Далее"></button>
+    <div class="story-content" id="story-content"></div>
+  </div>
+</section>
+
+<!-- ================= ЗВОНОК ================= -->
+<section id="call-screen" class="screen hidden">
+  <div id="call-media"></div>
+  <div class="call-top">
+    <div class="call-status" id="call-status">Вызов…</div>
+    <div class="call-timer" id="call-timer"></div>
+  </div>
+  <div class="call-center">
+    <div class="call-ava-wrap" id="call-ava-wrap">
+      <div class="call-glow"></div>
+      <span class="ava huge" id="call-ava">V</span>
+    </div>
+    <div class="call-name" id="call-name"></div>
+  </div>
+  <div class="volume-panel hidden" id="volume-panel">
+    <input type="range" id="volume-slider" min="0" max="100" value="80">
+    <div class="volume-label">Громкость</div>
+  </div>
+  <div class="call-controls">
+    <button class="call-btn" id="btn-vol" title="Громкость">
+      <svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" fill="currentColor"/></svg>
+    </button>
+    <button class="call-btn" id="btn-cam" title="Видео">
+      <svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 6h11a2 2 0 0 1 2 2v1.2l3.3-2.4c.5-.4 1.2 0 1.2.6v11.2c0 .6-.7 1-1.2.6L17 16.8V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="currentColor"/></svg>
+    </button>
+    <button class="call-btn" id="btn-mic" title="Микрофон">
+      <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm6-3a6 6 0 0 1-5 5.9V20h-2v-3.1A6 6 0 0 1 6 11h2a4 4 0 0 0 8 0h2z" fill="currentColor"/></svg>
+    </button>
+    <button class="call-btn end" id="btn-end" title="Завершить">
+      <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 9c-1.6 0-3.2.3-4.7.7v3.1c0 .4-.2.8-.6.9-1.1.6-2.1 1.3-3 2.2-.2.2-.5.3-.7.3-.3 0-.5-.1-.7-.3L.5 13.9c-.2-.2-.3-.4-.3-.7 0-.3.1-.5.3-.7C3.3 9.8 7.4 8.4 12 8.4s8.7 1.4 11.5 4.1c.2.2.3.4.3.7 0 .3-.1.5-.3.7l-2.6 2.4c-.2.2-.5.3-.7.3-.3 0-.5-.1-.7-.3-.9-.9-1.9-1.6-3-2.2-.4-.2-.6-.5-.6-.9v-3.1C15.2 9.3 13.6 9 12 9z" fill="currentColor"/></svg>
+    </button>
+  </div>
+  <video id="local-video" class="local-video hidden" autoplay muted playsinline></video>
+</section>
+
+<!-- ВХОДЯЩИЙ ЗВОНОК -->
+<section id="incoming" class="screen hidden">
+  <div class="incoming-card glass">
+    <div class="call-ava-wrap">
+      <div class="call-glow"></div>
+      <span class="ava huge" id="in-ava">V</span>
+    </div>
+    <div class="call-name" id="in-name"></div>
+    <div class="call-status">Входящий звонок…</div>
+    <div class="incoming-actions">
+      <button class="call-btn end" id="btn-decline" title="Отклонить">
+        <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 9c-1.6 0-3.2.3-4.7.7v3.1c0 .4-.2.8-.6.9-1.1.6-2.1 1.3-3 2.2-.2.2-.5.3-.7.3-.3 0-.5-.1-.7-.3L.5 13.9c-.2-.2-.3-.4-.3-.7 0-.3.1-.5.3-.7C3.3 9.8 7.4 8.4 12 8.4s8.7 1.4 11.5 4.1c.2.2.3.4.3.7 0 .3-.1.5-.3.7l-2.6 2.4c-.2.2-.5.3-.7.3-.3 0-.5-.1-.7-.3-.9-.9-1.9-1.6-3-2.2-.4-.2-.6-.5-.6-.9v-3.1C15.2 9.3 13.6 9 12 9z" fill="currentColor"/></svg>
+      </button>
+      <button class="call-btn accept" id="btn-accept" title="Принять">
+        <svg viewBox="0 0 24 24" width="28" height="28"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div id="toast" class="hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

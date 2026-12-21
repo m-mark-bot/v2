@@ -1,0 +1,13 @@
+{
+  "name": "vox-messenger",
+  "version": "1.0.0",
+  "description": "VOX - мессенджер: сервер на Node.js + веб-клиент (регистрация по коду, чаты, истории, звонки WebRTC)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
